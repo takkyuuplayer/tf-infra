@@ -9,12 +9,6 @@ locals {
     "tf-infra",
     "ts-exercise",
   ])
-
-  workflow_repos = setunion(local.github_repos, toset([
-    "dotfiles",
-    "gcloud-exercise",
-    "takkyuuplayer",
-  ]))
 }
 
 resource "github_repository" "repos" {
@@ -82,14 +76,14 @@ resource "github_repository_ruleset" "main" {
 }
 
 resource "github_workflow_repository_permissions" "repos" {
-  for_each = local.workflow_repos
+  for_each = local.github_repos
 
   repository                   = each.key
   default_workflow_permissions = "read"
 }
 
 import {
-  for_each = local.workflow_repos
+  for_each = local.github_repos
   to       = github_workflow_repository_permissions.repos[each.key]
   id       = each.key
 }
