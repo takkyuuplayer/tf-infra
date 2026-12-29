@@ -76,11 +76,6 @@ resource "github_workflow_repository_permissions" "repos" {
 
   repository                   = each.key
   default_workflow_permissions = "read"
-
-  lifecycle {
-    # The provider otherwise defaults existing approval permissions to false.
-    ignore_changes = [can_approve_pull_request_reviews]
-  }
 }
 
 import {
