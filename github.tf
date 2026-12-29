@@ -9,6 +9,12 @@ locals {
     "tf-infra",
     "ts-exercise",
   ])
+
+  workflow_repos = setunion(local.github_repos, toset([
+    "dotfiles",
+    "gcloud-exercise",
+    "takkyuuplayer",
+  ]))
 }
 
 resource "github_repository" "repos" {
@@ -63,4 +69,22 @@ resource "github_repository_ruleset" "main" {
       required_approving_review_count = 0
     }
   }
+}
+
+resource "github_workflow_repository_permissions" "repos" {
+  for_each = local.workflow_repos
+
+  repository                   = each.key
+  default_workflow_permissions = "read"
+
+  lifecycle {
+    # The provider otherwise defaults existing approval permissions to false.
+    ignore_changes = [can_approve_pull_request_reviews]
+  }
+}
+
+import {
+  for_each = local.workflow_repos
+  to       = github_workflow_repository_permissions.repos[each.key]
+  id       = each.key
 }
