@@ -26,6 +26,16 @@ resource "github_repository" "repos" {
   has_projects                = true
   has_wiki                    = true
 
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   lifecycle {
     ignore_changes = [description, merge_commit_title, merge_commit_message]
   }
@@ -63,4 +73,17 @@ resource "github_repository_ruleset" "main" {
       required_approving_review_count = 0
     }
   }
+}
+
+resource "github_workflow_repository_permissions" "repos" {
+  for_each = local.github_repos
+
+  repository                   = each.key
+  default_workflow_permissions = "read"
+}
+
+import {
+  for_each = local.github_repos
+  to       = github_workflow_repository_permissions.repos[each.key]
+  id       = each.key
 }
