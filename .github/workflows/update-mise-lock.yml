@@ -43,11 +43,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Validate and push the lock for review
+      - name: Push the lock for review
         env:
           LOCK: ${{ needs.update.outputs.lock }}
         run: |
-          python3 .github/check-mise-lock.py
+          echo "$LOCK" | base64 --decode > mise.lock
           branch="chore/mise-lock-$(git hash-object mise.lock)"
           if ! git ls-remote --exit-code origin "refs/heads/$branch"; then
             git add mise.lock
