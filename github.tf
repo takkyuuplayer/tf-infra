@@ -32,6 +32,16 @@ resource "github_repository" "repos" {
   has_projects                = true
   has_wiki                    = true
 
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   lifecycle {
     ignore_changes = [description, merge_commit_title, merge_commit_message]
   }
