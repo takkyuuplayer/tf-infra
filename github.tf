@@ -64,7 +64,7 @@ resource "github_repository_ruleset" "main" {
 
   rules {
     deletion         = true
-    non_fast_forward = false
+    non_fast_forward = true
 
     pull_request {
       allowed_merge_methods           = ["squash"]
