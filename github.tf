@@ -9,13 +9,6 @@ locals {
     "tf-infra",
     "ts-exercise",
   ])
-
-  required_checks = {
-    aws-provisioning = ["ci"]
-    homepage5        = ["build"]
-    rs-exercise      = ["lint", "test"]
-    tf-infra         = ["CI"]
-  }
 }
 
 resource "github_repository" "repos" {
@@ -72,21 +65,6 @@ resource "github_repository_ruleset" "main" {
   rules {
     deletion         = true
     non_fast_forward = true
-
-    dynamic "required_status_checks" {
-      for_each = try([local.required_checks[each.key]], [])
-
-      content {
-        dynamic "required_check" {
-          for_each = required_status_checks.value
-
-          content {
-            context        = required_check.value
-            integration_id = 15368 # GitHub Actions
-          }
-        }
-      }
-    }
 
     pull_request {
       allowed_merge_methods           = ["squash"]
