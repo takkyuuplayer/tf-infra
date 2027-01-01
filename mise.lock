@@ -3,17 +3,17 @@
 lockfile_version = 5
 
 [[tools.awscli]]
-version = "2.44.6"
+version = "2.44.8"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.awscli."platforms.linux-x64"]
-checksum = "sha256:b708499fae77c88d3ba061ca06ac1b0391f2a743b5f23f1f727a78dff33b5b42"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.6.zip"
+checksum = "sha256:26bcf80dd4a42ea441b4d0e6a993bc517814e4aa2af56d9b943996148cbeae32"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.8.zip"
 
 [tools.awscli."platforms.macos-arm64"]
-checksum = "sha256:5d46bfdb99fa7f467d43c1d7e3d11daff3bb6cf012d28e5c452df42edf08372a"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.6.pkg"
+checksum = "sha256:acd55a7f008deb7d7e76a8e2bb6ea59e699f6765fa4af69a042d8db30b9d27b0"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
 
 [[tools.terraform]]
 version = "1.17.3"
